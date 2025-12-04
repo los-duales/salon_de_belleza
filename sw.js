@@ -42,3 +42,11 @@ self.addEventListener('fetch', e => {
     })
   );
 });
+// Notificaciones locales (no push real)
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+
+  event.waitUntil(
+    clients.openWindow("./") // Redirige a la app cuando dan clic
+  );
+});
