@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crystal Beauty</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <meta name="theme-color" content="#c2185b"/>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="sweetalert2.min.css" />
+
+<!-- SweetAlert2 JS -->
+<script src="sweetalert2.min.js"></script>
+</head>
+<body>
+  <!-- Splash -->
+  <div id="splash-screen">
+    <div class="splash-content">
+      <img src="icons/icon.png" alt="BeautyMaster" class="splash-logo" />
+      <h1>Crystal Beauty</h1>
+      <p class="splash-tagline">Tu belleza, nuestra pasión</p>
+      <Center><div class="splash-loader"></div></Center>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <h1>Crystal Beauty</h1>
+    <div id="connection" class="status online">Conectado</div>
+  </header>
+
+  <main class="container">
+    <section class="left">
+      <form id="appointment-form" class="card">
+        <h2 id="form-title">Crear cita</h2>
+        <input type="hidden" id="appointment-id" />
+
+        <label>
+          Cliente <span class="required">*</span>
+          <input id="clientName" required maxlength="100" placeholder="Nombre completo" />
+        </label>
+
+        <label>
+          Teléfono
+          <input id="phone" type="tel" maxlength="15" placeholder="Ej: 5512345678" />
+        </label>
+
+        <label>
+          Correo electrónico
+          <input id="email" type="email" placeholder="cliente@ejemplo.com" />
+        </label>
+
+        <label>
+          Servicio <span class="required">*</span>
+          <input id="service" required placeholder="Corte, tinte, manicure..." />
+        </label>
+
+        <label>
+          Categoría del servicio
+          <select id="category">
+            <option value="">Seleccionar</option>
+            <option value="cabello">Cabello</option>
+            <option value="uñas">Uñas</option>
+            <option value="maquillaje">Maquillaje</option>
+            <option value="spa">Spa</option>
+            <option value="depilacion">Depilación</option>
+            <option value="tratamiento">Tratamiento facial/corporal</option>
+          </select>
+        </label>
+
+        <label>
+          Estilista asignado
+          <input id="stylist" placeholder="Nombre del estilista" />
+        </label>
+
+        <label>
+          Fecha y hora
+          <input id="date" type="datetime-local" />
+        </label>
+
+        <label>
+          Duración estimada (min)
+          <input id="duration" type="number" min="15" step="15" placeholder="Ej: 60" />
+        </label>
+
+        <label>
+          Precio estimado ($)
+          <input id="price" type="number" min="0" step="0.01" placeholder="0.00" />
+        </label>
+
+        <label>
+          Método de pago
+          <select id="payment">
+            <option value="">Seleccionar</option>
+            <option value="efectivo">Efectivo</option>
+            <option value="tarjeta">Tarjeta</option>
+            <option value="transferencia">Transferencia</option>
+          </select>
+        </label>
+
+        <label>
+          Estado de la cita
+          <select id="status">
+            <option value="pendiente" selected>Pendiente</option>
+            <option value="confirmada">Confirmada</option>
+            <option value="realizada">Realizada</option>
+            <option value="cancelada">Cancelada</option>
+            <option value="no-asistio">No asistió</option>
+          </select>
+        </label>
+
+        <label>
+          Observaciones
+          <textarea id="notes" rows="3" placeholder="Detalles, alergias o peticiones especiales"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" id="save-btn">Guardar</button>
+          <button type="button" id="reset-btn" class="ghost">Limpiar</button>
+        </div>
+      </form>
+
+      <div class="filters card">
+        <h3>Filtros</h3>
+        <div class="filter-row">
+          <select id="filter-status">
+            <option value="">Todas</option>
+            <option value="pendiente">Pendientes</option>
+            <option value="confirmada">Confirmadas</option>
+            <option value="realizada">Realizadas</option>
+            <option value="cancelada">Canceladas</option>
+            <option value="no-asistio">No asistió</option>
+          </select>
+
+          <input id="filter-stylist" placeholder="Estilista" />
+          <input id="filter-client" placeholder="Cliente" />
+          <button id="apply-filters">Aplicar</button>
+          <button id="clear-filters" class="ghost">Limpiar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="card">
+        <h2>Citas</h2>
+        <ul id="appointments-list" class="appointments-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Crystal Beauty — PWA Todos los derechos reservados de equipo de TI</small>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/db.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    window.addEventListener("load", () => {
+      const splash = document.getElementById("splash-screen");
+      setTimeout(() => {
+        splash.classList.add("hide");
+        setTimeout(() => splash.remove(), 600);
+      }, 2000);
+    });
+  </script>
+
+  <!-- Modal de detalles moderno -->
+<div id="appointment-modal" class="modal hide">
+  <div class="modal-content modern-modal">
+    <span id="modal-close" class="modal-close">&times;</span>
+    <h2 id="modal-clientName" class="modal-title"></h2>
+    <div id="modal-details" class="modal-body"></div>
+  </div>
+</div>
+
+
+  <script>
+    // Cerrar modal al hacer click en "×" o fuera del contenido
+    const modal = document.getElementById('appointment-modal');
+    const closeBtn = document.getElementById('modal-close');
+
+    closeBtn.onclick = () => modal.classList.remove('show');
+    window.onclick = e => {
+      if (e.target === modal) modal.classList.remove('show');
+    };
+  </script>
+
+</body>
+</html>

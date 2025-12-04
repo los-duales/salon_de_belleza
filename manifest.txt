@@ -1,0 +1,21 @@
+{
+  "name": "Crystal Beauty",
+  "short_name": "Crystal Beauty",
+  "start_url": "/",
+  "display": "standalone",
+  "scope": "/",
+  "theme_color": "#c2185b",
+  "background_color": "#fce4ec",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
